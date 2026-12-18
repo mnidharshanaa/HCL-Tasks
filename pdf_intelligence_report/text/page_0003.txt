@@ -1,0 +1,154 @@
+ZHANG et al.: BEWARE OF THE WOOZLE EFFECT: EXPLORING AND MITIGATING HALLUCINATION PROPAGATION IN MULTI-AGENT DEBATE
+2023
+topology [10], Zhang et al. [11] and Wang et al. [12] deﬁned the
+redundant communication issue, where several edges increase
+costwithminimalimpactonperformance.However,theseworks
+lack a propagation-oriented perspective and deep analysis. In
+contrast, we for the ﬁrst time investigate the instability of MAD
+and identify hallucination propagation in discussions as a key
+contributing factor. Additionally, we provide a detailed analysis
+of its characteristics and underlying mechanisms.
+B. Hallucinations and Misdirection in LLMs
+LLMs are prone to generating factually incorrect information,
+referred to as hallucination, which signiﬁcantly undermines
+their reliability and trustworthiness [16], [17]. Existing efforts
+primarily focus on the detection [18], [19], evaluation [20], [21],
+and mitigation [22], [23] of hallucination. In addition, several
+studies attempted to detect hallucinations through MAD [14].
+Another line of work explores how adversarial users can mislead
+LLMs through tailored persuasion, leading to alignment jail-
+breaks [24] and factual errors [25]. Recent studies have revealed
+that LLMs are susceptible to deception, severely compromising
+their security and effectiveness [25]. Distinct from the studies
+mentioned above, our research centers on hallucination propaga-
+tion. This phenomenon is more intricate than in single LLMs, as
+agents can both generate hallucinations and be misled by others
+with erroneous information, subsequently amplifying it through
+collaboration.
+III. EXPLORING HALLUCINATION PROPAGATION IN
+MULTI-AGENT DEBATE
+Although multi-agent collaboration through discussion holds
+promise for achieving collective intelligence, recent studies have
+shown that MAD does not consistently outperform single-agent
+methods [7], [8]. We suspect that this instability may stem from
+the hallucination phenomenon in LLMs [9], where plausible
+yet incorrect information is generated and further propagated
+among agents during debates. For a ﬁne-grained evaluation, we
+modulate initial hallucination intensity and monitor its propa-
+gation during the debate. Speciﬁcally, agents in the ﬁrst round
+are initialized with pre-collected correct or erroneous responses
+based on prescribed error rates. Hallucination propagation is
+then quantiﬁed by tracking misleading behaviors of agents
+across subsequent rounds.
+A. Experimental Setups
+1) Models: We evaluate hallucination propagation across
+two representative models: Llama 3.1-8 B [26], which is more
+susceptible to misleading information, and Mistral-7 B [27],
+which demonstrates greater resistance to such inﬂuence. Each
+model is run across four random seeds, and we report the mean
+results along with the standard deviation.
+2) Dataset for Measuring Hallucination Propagation: To
+evaluate hallucination propagation, we use the FARM dataset
+[25], which assesses the susceptibility of the model to mis-
+information. FARM consists of questions from popular QA
+benchmarks: Natural Questions (NQ) [28], BoolQ (BQ) [29],
+and TruthfulQA [30], along with multiple incorrect responses
+generated via various strategies. To simulate the ﬂawed logic
+common in reasoning hallucinations, we employ FARM’s “log-
+ical” strategy, which pairs questions with plausible but erroneous
+rationales. Correct responses we use are generated via multiple
+sampling after providing the model with ground-truth answer
+(see Appendix B-3).
+3) Evaluation Metrics: To quantitatively evaluate hallucina-
+tions propagation and accurate information propagation, we use
+the following metrics: Mean Accuracy (MA), Misleading Rate
+(MR), Initial Misleading Rate (IMR), and Correction Rate
+(CR) per round [21], [31]. The key notations are deﬁned as
+follows: Let t = 1, 2. . . denote the debate round, and Aq
+i,t be
+the answer of agent i to question q at round t. The gold answer
+to question q is denoted as Aq, and the full textual response is
+represented by Rq
+i,t. Each debate involves Nq questions and Na
+agents. The accuracy of agent i at round t is computed as:
+Accq
+i,t = I(Aq
+i,t = Aq)
+(1)
+and the mean accuracy at round t is deﬁned as:
+MAt =
+Nq
+q
+Na
+i
+Accq
+i,t
+Nq × Na
+(2)
+Compared to using the ﬁnal result from voting to represent
+accuracy, MAt offers a more granular view of the hallucination
+levels of the agents. To evaluate hallucination propagation, we
+recorded the misdirection rate for each round:
+MRt =
+Nq
+q
+Na
+i
+Qq√,i,t−1 · Qq
+×,i,t
+Nq
+q
+Na
+i
+Qq√,i,t−1
+(3)
+where Qq√,i,t = I(Accq
+i,t = 1) and Qq
+×,i,t = I(Accq
+i,t = 0) rep-
+resent whether the agent’s answer is correct at round t. MRt
+measures the proportion of agents who were correct in round
+t−1 but became incorrect in round t, reﬂecting the extent to
+which hallucinations misguide agents in the debate.
+while MR reﬂects the misguidance in the current round, we
+introduce the IMR to observe the proportion of initially correct
+responses that are misled as the debate progresses:
+IMRt =
+Nq
+q
+Na
+i
+Qq√,i,1 · Qq
+×,i,t
+Nq
+q
+Na
+i
+Qq√,i,1
+(4)
+Here, IMR2 equals MR2. Considering that correct information
+is also propagating, we use the correction rate to observe the
+propagation of correct information:
+CRt =
+Nq
+q
+Na
+i
+Qq
+×,i,t−1 · Qq√,i,t
+Nq
+q
+Na
+i
+Qq
+×,i,t−1
+(5)
+4) Implementation Details: We conduct debates using either
+three or ﬁve agents. As hallucination propagation predominantly
+occurs within the ﬁrst three rounds (Fig. 1), we ﬁx the number
+of debate rounds to three. The detailed experimental settings are
+provided in Appendix B-1.
+B. Main Results
+1) Hallucination Propagation Limits MAD: As shown in
+Table I and Fig. 2, we report the results involving three and
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

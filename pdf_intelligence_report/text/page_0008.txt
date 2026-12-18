@@ -1,0 +1,92 @@
+2028
+IEEE TRANSACTIONS ON AUDIO, SPEECH AND LANGUAGE PROCESSING, VOL. 34, 2026
+Fig. 6.
+(a) Correct and hallucinated information ﬂow ratios across baselines.
+“× →√” denotes the information ﬂow ratios from the hallucinated agent to
+the correct one, while “√→×” indicates the reverse direction. (b) A case of
+communication topologies in MAD and DIGRA for the same question.
+TABLE IV
+PERFORMANCE COMPARISON OF DIFFERENT LLMS ON MMLU
+of prevalent applications, where the number of agents remains
+manageable. Furthermore, DIGRA leverages sparse communi-
+cation topologies and incorporates early stopping mechanisms,
+which mitigate token overhead. As shown in Table III, DIGRA
+achieves a reduction in token cost of 53.2%–73.4%. These
+results demonstrate that DIGRA not only enhances performance
+but also yields signiﬁcant savings in inference-time token usage.
+We posit that DIGRA’s efﬁciency could be further enhanced
+by integrating it with techniques such as Monte Carlo Tree
+Search [40] and group debate [15].
+E. Veriﬁcation of Hallucination Propagation Mitigation
+Fig. 6(a) illustrates the relative inﬂow of misleading signals
+to correct agents and corrective signals to incorrect agents. In
+contrast to standard MAD, DIGRA and DIG facilitate a more
+constructive exchange by encouraging the inﬂux of correct
+insights into hallucinating agents while curbing the spread
+of misinformation. Additionally, we present a case study in
+Fig. 6(b), which illustrates the distinct communication dynamics
+of DIGRA compared to the vanilla MAD. It can be observed
+that DIGRA effectively severs the propagation of hallucinations
+toward correct agents. Concurrently, it facilitates a sustained
+ﬂow of veridical information from correct agents to those
+hallucinating, thereby enabling the rectiﬁcation of erroneous
+beliefs through topological intervention. These ﬁndings conﬁrm
+that incorporating the dynamic communication topology to
+select beneﬁcial partners enhances agent collaboration.
+F. Scalability Analysis
+1) Scalability to Different Model Scales: To validate the
+scalability of DIGRA across larger model size, we report its
+performance on 30 B to 70 B parameters in Table IV. The
+results demonstrate that DIGRA yields consistent improvements
+over baselines even as size increases. This sustained efﬁcacy
+stems from the fact that larger models remain susceptible to
+the misinformation [25]; by effectively curbing hallucination
+Fig. 7.
+Results of DIGRA on MMLU using different open-source model for
+entropy calculation.
+propagation, DIGRA ensures that even highly capable agents
+beneﬁt from ﬁltered collaborative interactions.
+2) Adaptation to Closed-Source Model: Although IGR cal-
+culation requires token probabilities that are inaccessible in
+closed-source models, we note that open-source LLMs can serve
+as proxies for estimation. Speciﬁcally, given a shared context
+S = {t1, t2, . . . , tn}, we employ an open-source model Mos to
+approximate the token probability distribution PMcs(ti|t<i) of
+the closed-source model Mcs. This approach is feasible for two
+main reasons: (i) LLMs trained on vast corpora can capture com-
+plex linguistic patterns; (ii) token probabilities are conditional,
+and when a substantial preceding context is consistent, the next-
+token probability can be considered approximately consistent.
+Moreover, we empirically validate this in the Appendix C-3.
+Therefore, we use open-source models of varying scales (Mis-
+tral, Llama, and Qwen) to estimate the next-token probabilities
+of closed-source models (GPT-4o-mini and GPT-3.5-turbo). As
+shown in Fig. 7, DIGRA demonstrates improvements across
+most models, indicating its strong scalability with open-source
+models. Interestingly, the magnitude of these gains is not strictly
+proportional to the size of the entropy estimation model, im-
+plying that smaller high-quality models can be leveraged to
+optimize both efﬁciency and effectiveness. The superior perfor-
+mance of moderately-sized models likely arises from the mitiga-
+tion of knowledge conﬂicts [41]. While larger models are more
+powerful, theymaysuffer fromintensiﬁedconﬂicts duetohigher
+knowledge divergence; meanwhile, smaller models often strug-
+gle with accurate probability estimation. In contrast, mid-scale
+models provide adequate capacity to understand closed-source
+models’ reasoning while keeping conﬂict levels manageable,
+ultimately yielding the best outcomes. This phenomenon also
+highlights the potential of DIGRA to be integrated with tech-
+niques such as Contrastive Decoding [44] to reﬁne decoding
+probabilities. Such synergy could further support frameworks
+like Retrieval-Augmented Generation (RAG) [45] by providing
+external knowledge to mitigate the generation and propagation
+of hallucinations.
+G. Hyperparameter Analysis
+We analyze the sensitivity of DIGRA to three core parameters:
+the number of Debate Rounds, the balance parameter α in (9),
+and the number of agents. The results are presented in Fig. 8. (i)
+For Debate Rounds. While MAD exhibits unstable performance
+as the debate progresses, DIGRA consistently achieves stable
+improvements through the debate process. This indicates that
+the accumulation of hallucination propagation over successive
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

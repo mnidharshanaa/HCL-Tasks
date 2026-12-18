@@ -1,0 +1,23 @@
+{
+  "file": "handwritter-cursive.pdf",
+  "pages": 1,
+  "Peak RAM (MB)": 3915.3,
+  "Average RAM (MB)": 3881.8,
+  "Average CPU (% machine)": 61.7,
+  "Peak CPU (% of one core)": 119.8,
+  "GPU peak memory (MB)": 5565.3,
+  "Model loading time (s)": 64.36,
+  "Total conversion time (s)": 271.117,
+  "Average time per page (s)": 271.117,
+  "Min / Max page time (s)": "271.117 / 271.117",
+  "Per-page times (s)": [
+    271.117
+  ],
+  "Extracted words": 760,
+  "Markdown table count": 1,
+  "Extracted images": 0,
+  "Output size (MB)": 0.059,
+  "force_ocr": false,
+  "use_llm": false,
+  "gpu": true
+}

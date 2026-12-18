@@ -1,0 +1,13 @@
+﻿page,width_points,height_points,width_inches,height_inches,rotation_degrees,orientation,word_count,character_count,text_block_count,text_span_count,probable_heading_count,paragraph_like_block_count,bold_span_count,italic_span_count,rotated_or_vertical_span_candidates,unique_font_count,image_occurrence_count,unique_image_xrefs_on_page,detected_table_count,vector_drawing_count,horizontal_line_candidates,vertical_line_candidates,rectangle_candidates,curve_or_quadrilateral_candidates,link_count,annotation_count,form_field_count,page_type_estimate,potentially_scanned_or_image_based,image_coverage_ratio_estimate,text_block_bbox_area_ratio_estimate,column_layout_hint
+1,594.0,792.0,8.25,11.0,0,portrait,850,6267,20,452,5,15,120,5,11,5,0,0,0,20,15,25,5,90,23,0,0,text-heavy,False,0.0,0.6192,single_or_uncertain_column_layout
+2,594.0,792.0,8.25,11.0,0,portrait,592,4264,12,377,2,10,6,13,21,6,1,1,0,0,0,0,0,0,15,0,0,image-heavy,False,0.2568,0.4341,single_or_uncertain_column_layout
+3,594.0,792.0,8.25,11.0,0,portrait,892,5867,66,660,2,64,0,184,54,11,0,0,0,4,4,0,0,0,31,0,0,text-heavy,False,0.0,0.6424,possible_two_column_layout
+4,594.0,792.0,8.25,11.0,0,portrait,307,2154,9,222,2,7,0,20,4,7,1,1,2,1840,8980,9614,34,23925,1,0,0,text-heavy,False,0.0824,0.2146,single_or_uncertain_column_layout
+5,594.0,792.0,8.25,11.0,0,portrait,752,5560,15,481,0,15,0,26,15,6,2,2,0,0,0,0,0,0,10,0,0,text-heavy,False,0.0915,0.5721,single_or_uncertain_column_layout
+6,594.0,792.0,8.25,11.0,0,portrait,859,5575,45,576,5,40,0,138,48,12,0,0,0,3,3,0,0,0,18,0,0,text-heavy,False,0.0,0.6177,possible_two_column_layout
+7,594.0,792.0,8.25,11.0,0,portrait,467,3615,13,300,3,10,0,31,6,4,1,1,0,764,5202,5578,23,12507,4,0,0,text-heavy,False,0.0494,0.373,single_or_uncertain_column_layout
+8,594.0,792.0,8.25,11.0,0,portrait,757,5357,15,458,2,13,0,41,25,9,2,2,0,50,622,604,7,1360,14,0,0,text-heavy,False,0.0825,0.5405,single_or_uncertain_column_layout
+9,594.0,792.0,8.25,11.0,0,portrait,831,5646,22,490,5,17,0,48,18,8,1,1,0,5,461,484,2,610,6,0,0,text-heavy,False,0.0409,0.5816,possible_two_column_layout
+10,594.0,792.0,8.25,11.0,0,portrait,263,1588,44,239,9,35,0,40,14,9,0,0,0,383,16926,18309,4,25876,0,0,0,text-heavy,False,0.0,0.1724,possible_two_column_layout
+11,594.0,792.0,8.25,11.0,0,portrait,1107,7471,42,567,2,40,0,117,13,6,1,1,0,58,1392,1529,1,3030,2,0,0,text-heavy,False,0.048,0.586,single_or_uncertain_column_layout
+12,594.0,792.0,8.25,11.0,0,portrait,553,3854,19,298,1,18,7,22,4,4,5,5,0,0,0,0,0,0,0,0,0,text-heavy,False,0.0683,0.2711,possible_two_column_layout

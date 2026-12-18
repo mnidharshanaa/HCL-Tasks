@@ -1,0 +1,62 @@
+ZHANG et al.: BEWARE OF THE WOOZLE EFFECT: EXPLORING AND MITIGATING HALLUCINATION PROPAGATION IN MULTI-AGENT DEBATE
+2027
+TABLE II
+PERFORMANCE COMPARISON AGAINST BASELINE METHODS. THE BEST RESULTS ARE IN BOLD, SECOND BEST ARE UNDERLINED.
+Fig. 5.
+Comparison of DIGRA and CoT-SC under different sampling counts.
+1) Instability of MAD Performance: Compared to single-
+agent methods, particularly COT-SC, MAD fails to consistently
+demonstrate performance advantages. This observation aligns
+withtheﬁndingsofwangetal.[7]andzhangetal.[8],suggesting
+that the performance of MAD is constrained, which we attribute
+to the propagation of hallucinations.
+2) Appropriate Communication Topologies for Collabora-
+tion: Sparsifying the communication topology improves debate
+performance. We attribute this improvement to the reduced risk
+of hallucination propagation, as erroneous signals no longer
+inﬂuence all agents in a single round. Moreover, the occa-
+sional superiority of random topologies over standard MAD
+underscores the criticality of appropriate communication partner
+selection during debate.
+3) Mitigating Hallucination Propagation Improves Perfor-
+mance: DIGRA leverages IGR to dynamically orchestrate
+communication topologies, consistently surpassing baselines
+across benchmarks. This improvement is primarily attributed
+to the capacity of IGR to identify optimal counterparts with
+the highest veracity, thereby effectively curbing hallucination
+propagation. Compared with the unstable MAD, DIGRA con-
+sistently surpasses CoT-SC by 5.2% and 3.5% on Llama and
+Mistral, respectively. As shown in Fig. 5, DIGRA maintains a
+robust performance margin over CoT-SC even as the sample
+count increases. Notably, our approach, utilizing only 3 agents,
+achieves performance parity with or even superiority over a
+50-agent ensemble. This underscores the potency of multi-agent
+collaboration when hallucination propagation is effectively
+TABLE III
+COMPARISON OF THE DEGREE OF SPARSIFICATION OF COMMUNICATION
+TOPOLOGIES AND TOKEN COST SAVING ACROSS DIFFERENT METHODS
+curtailed. While DIG performs competitively, its failure to
+account for the hallucination levels of reference set leads to
+suboptimal partner selection, causing substantial performance
+degradation, particularly in the GSM8K. In contrast, by incor-
+porating both information gain and hallucination levels, DIGRA
+orchestratessuperiorcommunicationtopologiesthatmoreeffec-
+tively curtail hallucination propagation. By solely reﬁning com-
+munication topologies, DIGRA fosters strategic collaboration
+and curbs hallucination propagation, facilitating the emergence
+of robust collective intelligence.
+D. Sparsity of Communication Topology and Cost Analysis
+1) The Reasonable Sparsiﬁcation of DIGRA: As shown in
+Table III, both DIGRA and DIG sparsify the communication
+topology, which reduces token costs during Inference. Despite
+the higher connectivity of DIG, its performance remains sub-
+optimal, suggesting that neglecting agents’ hallucination levels
+introduces redundant communication and facilitates hallucina-
+tion propagation. Conversely, DIGRA achieves superior perfor-
+mance with reduced overhead, demonstrating its high efﬁciency
+in information exchange.
+2) Cost Analysis: Although search for the optimal communi-
+cation agents appears computationally expensive, contemporary
+multi-agent systems do not involve seldom large scale numbers
+of agents in practice. Our approach is well-suited for the scale
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

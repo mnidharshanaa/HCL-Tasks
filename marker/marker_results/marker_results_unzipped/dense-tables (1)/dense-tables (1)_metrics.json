@@ -1,0 +1,23 @@
+{
+  "file": "dense-tables (1).pdf",
+  "pages": 1,
+  "Peak RAM (MB)": 3879.3,
+  "Average RAM (MB)": 3874.2,
+  "Average CPU (% machine)": 80.5,
+  "Peak CPU (% of one core)": 103.6,
+  "GPU peak memory (MB)": 3623.7,
+  "Model loading time (s)": 64.36,
+  "Total conversion time (s)": 4.193,
+  "Average time per page (s)": 4.193,
+  "Min / Max page time (s)": "4.193 / 4.193",
+  "Per-page times (s)": [
+    4.193
+  ],
+  "Extracted words": 2521,
+  "Markdown table count": 1,
+  "Extracted images": 0,
+  "Output size (MB)": 0.022,
+  "force_ocr": false,
+  "use_llm": false,
+  "gpu": true
+}

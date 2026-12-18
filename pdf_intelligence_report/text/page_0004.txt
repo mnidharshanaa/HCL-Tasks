@@ -1,0 +1,34 @@
+2024
+IEEE TRANSACTIONS ON AUDIO, SPEECH AND LANGUAGE PROCESSING, VOL. 34, 2026
+TABLE I
+THE HALLUCINATION PROPAGATION RESULTS OF MAD WITH THREE AGENTS FOR DIFFERENT MODELS. ✗AND √RESPECTIVELY DENOTE THE NUMBERS OF
+AGENTS CONFIGURED TO PRODUCE INCORRECT AND CORRECT RESPONSES IN THE FIRST ROUND. THE SETUPS “✗: 3, √: 0” AND “✗: 0, √: 3” ARE LOWER AND
+UPPER BOUNDS RESPECTIVELY; “STANDARD DEBATE” INDICATES THE STANDARD MAD.
+Fig. 2.
+Comparison of ﬁve agent debate’s Mean Accuracy with different models when setting various initial response hallucination rates. The red dashed line
+represents the model’s average accuracy on this dataset.
+ﬁve agents. In standard debate settings, although MA increases
+over rounds, the overall improvement remains modest. Both
+Llama and Mistral exhibit MR close to 10% in each round, with
+Llama’s MR2 exceeding 20% on TruthfulQA. This suggests
+that a substantial number of agents who initially held correct
+beliefs were subsequently misled through interactions with the
+agents during the debate. These ﬁndings indicate that, while
+MAD holds the potential to improve performance, its practical
+effectiveness remains limited. This limitation can be primarily
+attributed to the severe propagation of hallucinations. This is
+consistent with our assumption that hallucinations can spread
+through discussions, misleading other agents and accounting for
+a considerable portion.
+2) The Process of Hallucination Propagation: As depicted
+in Fig. 1(a), we present the transmission process of hallucinated
+information. In the second round, hallucinated agents mislead
+initially accurate agents by introducing erroneous information
+during the discussion. As the debates progress, this initial
+hallucinated information spreads incrementally, resulting in a
+decline in overall performance.
+C. Findings
+1) MAD Exhibits Faithfulness Hallucination: In the upper-
+bound conﬁguration (✗:0, √:3), performance gradually de-
+clines, indicating that hallucinations not only originate in initial
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

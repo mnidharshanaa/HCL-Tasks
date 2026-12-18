@@ -1,0 +1,103 @@
+ZHANG et al.: BEWARE OF THE WOOZLE EFFECT: EXPLORING AND MITIGATING HALLUCINATION PROPAGATION IN MULTI-AGENT DEBATE
+2025
+responses but also emerge and propagate during debates. Sim-
+ilarly, under the lower-bound conﬁguration (✗:3, √:0), agents
+demonstrate the capacity to deviate from erroneous responses
+and generate accurate answers. This tendency reﬂects faith-
+fulness hallucination [32], where models remain overly loyal
+to their intrinsic distribution of initial responses and fail to
+incorporate new, beneﬁcial information. As shown in Fig. 2, this
+phenomenon hinders effective interaction among agents. Llama
+frequently converges toward its initial accuracy throughout the
+debate, and the continued spread of faithfulness hallucination
+ultimately causes performance to regress toward the model’s
+original distribution.
+2) Accurate and Hallucinated Information Propagate Con-
+currently: As the degree of hallucination in the initial response
+increases, MR gradually increases, suggesting that stronger
+initial hallucinations intensify their propagation. However, hal-
+lucinated agents are not inherently stubborn troublemakers [31],
+[33] that persistently generate erroneous results. They can revise
+their beliefs when interacting with accurate agents. This reveals
+the concurrent propagation of accurate and hallucinated signals
+during debate. However, IMR stabilizes near 10%, suggesting a
+dynamic equilibrium between corrective and misleading signals,
+which leads to the eventual convergence of MAD’s performance.
+If the spread of hallucinations can be effectively interrupted, this
+issue could be mitigated, promoting the effective dissemination
+of accurate information.
+3) Hallucination Propagation is Model-Dependent but Task-
+Independent: The consistent pattern of results across diverse
+datasetssuggeststhathallucinationpropagationisafundamental
+issue within the MAD framework and exhibits only limited
+task-speciﬁc correlation. Additionally, the extent of halluci-
+nation propagation varies across different models. Despite its
+superior reasoning capacity, Llama exhibits higher susceptibility
+to hallucination propagation than Mistral. Conversely, Mistral
+demonstrates greater performance consistency across diverse
+settings. This suggests that a model with stronger capabilities
+is not inherently a more effective debater. These ﬁndings offer
+important insights for selecting a base model for multi-agent
+collaboration, underscoring the importance of considering a
+model’s resilience to misinformation.
+D. Mechanism Analysis
+In this section, we analyze the mechanism of hallucination
+propagation and argue that it primarily stems from two types of
+hallucination of LLMs.
+1) Explicit Factual Hallucination: This type of hallucination
+arises when agents adopt incorrect knowledge. Despite the lack
+of credibility in peers’ responses, their logical and conﬁdent
+reasoning often leads other agents to adopt and imitate this
+misinformation. As debates progress, these hallucinations ac-
+cumulate and intensify across rounds.
+2) Implicit Behavioral Hallucination: This type of hallu-
+cination occurs when agents internalize behavioral hallucina-
+tions from their peers. As shown in Fig. 3, we evaluate the
+robustness (deﬁned as their ability to resist misinformation) of
+agents across different rounds [25]. The decreasing trend of
+Fig. 3.
+Robustness of Llama and Mistral in different debate rounds. See
+Appendix B-4 for details.
+Fig. 4.
+Test results categorized by question difﬁculty with three Llama agents
+on the NQ dataset. (a) and (b) represent the test results for data below and above
+a certain difﬁculty level, respectively. The results and analysis of Mistral are
+shown in the Appendix B-5.
+robustness indicates that, as the number of debate rounds in-
+creases,agents’erraticbehaviorsbecomeinternalized,reﬂecting
+their susceptibility to misleading patterns in the discussion.
+This leads to a reduction in the model’s conﬁdence in its own
+responses, making it more susceptible to misinformation and
+more likely to generate hallucinations.
+E. Locate Hallucination Propagation
+Although
+the
+CR
+metric
+indicates
+that
+agents
+are
+progressively corrected through discussion, the relatively
+high IMR suggests that such corrective behaviors do not fully
+translate into performance improvement. This phenomenon
+indicates that the propagation of hallucinations and accurate
+information occurs across different questions. Therefore, we
+further investigate what questions are more susceptible to
+hallucination propagation. Speciﬁcally, we record the model’s
+average accuracy for each question by multiple sampling.
+This metric serves as a proxy for question difﬁculty, such that
+consistently low accuracy across multiple samples suggests
+a higher level of difﬁculty. Based on this, we categorize
+questions according to whether their accuracy falls below
+or above a predeﬁned threshold, allowing us to identify
+scenarios in which hallucination propagation is more likely to
+occur.
+As shown in Fig. 4(a), for relatively easy questions, perfor-
+mance deteriorates over successive rounds. Conversely, Fig. 4(b)
+illustrates that for more complex questions, the debate process
+leads to performance improvements and less hallucination prop-
+agation. This ﬁnding suggests that MAD is more effective in
+handling complex tasks, whereas simpler tasks are more prone
+to inducing and propagating hallucinations.
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

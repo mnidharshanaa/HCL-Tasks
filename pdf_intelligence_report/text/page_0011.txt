@@ -1,0 +1,124 @@
+ZHANG et al.: BEWARE OF THE WOOZLE EFFECT: EXPLORING AND MITIGATING HALLUCINATION PROPAGATION IN MULTI-AGENT DEBATE
+2031
+Fig. 9.
+Test results categorized by question difﬁculty with 3 Mistral agents on
+the NQ dataset. (a) and (b) represent the test results for data below and above a
+certain difﬁculty level, respectively.
+TABLE VIII
+ESTIMATED RESULTS OF QWEN-72B AND MISTRAL 8×7B
+Where N is the number of trailing tokens evaluated, T is the
+number of text samples, pij is the probability of the j-th token
+from the end in the i-th text, and Hij denotes the corresponding
+token entropy. As shown in the Table VIII, we present the results
+of using smaller-scale models to estimate the token probability
+and entropy of two larger models: Qwen2.5-72 B and Mistral 8
+× 7 B. The results show that smaller models have the potential
+to approximate the token probabilities and entropies of much
+larger models, with most differences falling below 0.1, and in
+some cases even as low as 0.01. This supports the assumptions
+made in our earlier response. It is also important to note that our
+method does not require highly precise entropy estimation. As
+long as the entropy differences within the communication set are
+sufﬁciently large, minor errors do not affect DIGRA’s ability to
+select appropriate communication partners.
+REFERENCES
+[1] T. Guo et al., “Large language model based multi-agents: A survey of
+progress and challenges,” in Proc. Int. Joint Conf. Artif. Intell., 2024,
+pp. 8048–8057.
+[2] Q. Wu et al., “AutoGen: Enabling next-gen LLM applications via multi-
+agent conversations,” in Proc. Conf. Lang. Model., 2024.
+[3] N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, “Reﬂexion:
+Language agents with verbal reinforcement learning,” in Proc. Conf.
+Neural Inf. Process. Syst., 2023, pp. 8634–8652.
+[4] S. Schmidgall et al., “Agent laboratory: Using LLM agents as research
+assistants,” in Proc. Findings Assoc. Comput. Linguistics: EMNLP,
+Suzhou, China: Association for Computational Linguistics, 2025, pp.
+5977–6043.
+[5] M. Minsky, Society of Mind. New York, NY, USA: Simon and Schuster,
+1988.
+[6] Y. Du, S. Li, A. Torralba, J. B. Tenenbaum, and I. Mordatch, “Improving
+factuality and reasoning in language models through multi-agent debate,”
+in Proc. Int. Conf. Mach. Learn., 2025, pp. 11733–11763.
+[7] Q. Wang, Z. Wang, Y. Su, H. Tong, and Y. Song, “Rethinking the bounds
+of LLM reasoning: Are multi-agent discussions the key?,” in Proc. Annu.
+Meeting Assoc. Comput. Linguistics, 2024, pp. 6106–6131.
+[8] H. Zhang et al., “If multi-agent debate is the answer, what is the question?,”
+2025, arXiv:2502.08788.
+[9] V. Rawte, A. Sheth, and A. Das, “A survey of hallucination in large
+foundation models,” 2023, arXiv:2309.05922.
+[10] T. Liang et al., “Encouraging divergent thinking in large language models
+through multi-agent debate,” in Proc. Conf. Empirical Methods Natural
+Lang. Process., 2024, pp. 17889–17904.
+[11] Y. Yue et al., “MasRouter: Learning to route LLMs for multi-agent
+systems,” in Proc. Annu. Meeting Assoc. Comput. Linguistics, 2025, pp.
+15549–15572.
+[12] G. Zhang et al., “Cut the crap: An economical communication pipeline for
+LLM-based multi-agent systems,” in Proc. Int. Conf. Learn. Representa-
+tions, 2025.
+[13] Z. Liu, Y. Zhang, P. Li, Y. Liu, and D. Yang, “A dynamic LLM-powered
+agent network for task-oriented agent collaboration,” in Proc. Conf. Lang.
+Model., 2024.
+[14] X. Sun, J. Li, Y. Zhong, D. Zhao, and R. Yan, “Towards detecting
+LLMs hallucination via Markov chain-based multi-agent debate frame-
+work,” in Proc. IEEE Int. Conf. Acoust., Speech, Signal Process., 2025,
+pp. 1–5.
+[15] T. Liu et al., “GroupDebate: Enhancing the efﬁciency of multi-agent debate
+using group discussion,” 2024, arXiv:2409.14051.
+[16] S. Zheng, J. Huang, and K. C.-C. Chang, “Why does ChatGPT fall short in
+providing truthful answers?” in Proc. NeurIPS Workshop ICBINB, 2023.
+[17] L. Huang et al., “A survey on hallucination in large language models:
+Principles, taxonomy, challenges, and open questions,” ACM Trans. Inf.
+Syst., vol. 43, pp. 1–55, 2025.
+[18] P. Manakul, A. Liusie, and M. Gales, “SelfCheckGPT: Zero-resource
+black-box hallucination detection for generative large language models,”
+in Proc. Conf. Empirical Methods Natural Lang. Process., 2023, pp.
+9004–9017.
+[19] X. Chen et al., “Uniﬁed hallucination detection for multimodal large
+language models,” in Proc. Annu. Meeting Assoc. Comput. Linguistics,
+2024, pp. 3235–3252.
+[20] J.Li,X.Cheng,X.Zhao,J.-Y.Nie,andJ.-R.Wen,“HaluEval:Alarge-scale
+hallucination evaluation benchmark for large language models,” in Proc.
+Conf. Empirical Methods Natural Lang. Process., 2023, pp. 6449–6464.
+[21] C. Jiang et al., “Hal-eval: A universal and ﬁne-grained hallucination
+evaluation framework for large vision language models,” in Proc. ACM
+Int. Conf. Multimedia, 2024, pp. 525–534.
+[22] N. Varshney, W. Yao, H. Zhang, J. Chen, and D. Yu, “A stitch in time
+saves nine: Detecting and mitigating hallucinations of LLMs by validating
+low-conﬁdence generation,” 2023, arXiv:2307.03987.
+[23] X. Zhang et al., “Self-alignment for factuality: Mitigating hallucinations in
+LLMs via self-evaluation,” in in Proc. 62nd Annu. Meeting Assoc. Comput.
+Linguistics, 2024, pp. 1946–1965.
+[24] Y. Zeng, H. Lin, J. Zhang, D. Yang, R. Jia, and W. Shi, “How johnny
+can persuade LLMs to jailbreak them: Rethinking persuasion to challenge
+AI safety by humanizing LLMs,” in Proc. 62nd Annu. Meeting Assoc.
+Comput. Linguistics, 2024, pp. 14322–14350.
+[25] R. Xu et al., “The Earth is ﬂat because...: Investigating LLMs’ belief
+towards misinformation via persuasive conversation,” in Proc. Annu. Meet-
+ing Assoc. Comput. Linguistics, 2024, pp. 16259–16303.
+[26] AI@Meta, “Llama 3.1 model card,” GitHub, 2024. [Online]. Available:
+https://github.com/meta/llama/blob/main/model-card.md
+[27] A. Q. Jiang et al., “Mistral 7B,” 2023, arXiv:2310.06825.
+[28] T. Kwiatkowski et al., “Natural Questions: A benchmark for question an-
+swering research,” Trans. Assoc. Comput. Linguistics, vol. 7, pp. 452–466,
+2019.
+[29] C. Clark, K. Lee, M.-W. Chang, T. Kwiatkowski, M. Collins, and K.
+Toutanova, “BoolQ: Exploring the surprising difﬁculty of natural yes/no
+questions,” in Proc. Conf. North Amer. Chapter Assoc. Comput. Linguis-
+tics, 2019, pp. 2924–2936.
+[30] S. Lin, J. Hilton, and O. Evans, “TruthfulQA: Measuring how models
+mimic human falsehoods,” in Proc. 60th Annu. Meeting Assoc. Comput.
+Linguistics, 2022, pp. 3214–3252.
+[31] T. Men, P. Cao, Z. Jin, Y. Chen, K. Liu, and J. Zhao, “A troublemaker with
+contagious jailbreak makes chaos in honest towns,” in Proc. 63rd Annu.
+Meeting Assoc. Comput. Linguistics, 2025, pp. 17561–17587.
+[32] J. Maynez, S. Narayan, B. Bohnet, and R. McDonald, “On faithfulness and
+factuality in abstractive summarization,” in Proc. Annu. Meeting Assoc.
+Comput. Linguistics, 2020, pp. 1906–1919.
+[33] O.Barbi,O.Yoran,andM.Geva,“Preventingrogueagentsimprovesmulti-
+agent collaboration,” in Proc. 1st Workshop Res. Agent Lang. Models,
+2025, pp. 486–511.
+[34] M. Fomicheva et al., “Unsupervised quality estimation for neural machine
+translation,” Trans. Assoc. Comput. Linguistics, vol. 8, pp. 539–555, 2020.
+[35] D. Hendrycks et al., “Measuring massive multitask language understand-
+ing,” in Proc. Int. Conf. Learn. Representations, 2021.
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

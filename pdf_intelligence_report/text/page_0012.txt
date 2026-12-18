@@ -1,0 +1,70 @@
+2032
+IEEE TRANSACTIONS ON AUDIO, SPEECH AND LANGUAGE PROCESSING, VOL. 34, 2026
+[36] K. Cobbe et al., “Training veriﬁers to solve math word problems,” 2021,
+arXiv:2110.14168.
+[37] J. Wei et al., “Chain-of-thought prompting elicits reasoning in large
+language models,” in Proc. Conf. Neural Inf. Process. Syst., 2022, pp.
+24824–24837.
+[38] X. Wang et al., “Self-consistency improves chain of thought reasoning in
+language models,” in Proc. Int. Conf. Learn. Representations, 2023.
+[39] Y. Li et al., “Improving multi-agent debate with sparse communication
+topology,” in Proc. Findings Assoc. Comput. Linguistics: EMNLP, Miami,
+FL, USA: Association for Computational Linguistics, 2024, pp. 7281–
+7294.
+[40] C. B. Browne et al., “A survey of Monte Carlo tree search methods,” IEEE
+Trans. Comput. Intell. AI Games, vol. 4, no. 1, pp. 1–43, Mar. 2012.
+[41] R. Xu et al., “Knowledge conﬂicts for LLMs: A survey,” in Proc. Conf.
+Empirical Methods Natural Lang. Process., 2024, pp. 8541–8565.
+[42] J. T. Kent, “Information gain and a general measure of correlation,”
+Biometrika, vol. 70, pp. 163–173, 1983.
+[43] H. Liu and Y. Wang, “Towards informative few-shot prompt with maxi-
+mum information gain for in-context learning,” in Proc. Findings Assoc.
+Comput. Linguistics: EMNLP, Singapore: Association for Computational
+Linguistics, 2023, pp. 15825–15838.
+[44] Z. Jin et al., “Tug-of-war between knowledge: Exploring and resolving
+knowledge conﬂicts in retrieval-augmented language models,” in Proc.
+Joint Int. Conf. Comput. Linguistics, Lang. Resour. Eval., 2024, pp. 16867–
+16878.
+[45] M. Arslan, H. Ghanem, S. Munawar, and C. Cruz, “A survey on RAG with
+LLMs,” Procedia Comput. Sci., vol. 246, pp. 3781–3790, 2024.
+[46] Z. Yin et al., “Exchange-of-thought: Enhancing large language model ca-
+pabilities through cross-model communication,” in Proc. Conf. Empirical
+Methods Natural Lang. Process., 2023, pp. 15135–15153.
+Zhiheng Zhang received the B.S. and B.Econ. de-
+grees from Hunan Normal University, Changsha,
+China, in 2024. He is currently working toward the
+M.S.degreewiththeInstituteofAutomation,Chinese
+Academy of Sciences, Beijing, China. His research
+interests include large language models, information
+extraction, and multi-agent systems.
+Yuanzhe Zhang received his B.S. degree from Bei-
+hang University, Beijing, China, in 2011, and the
+Ph.D. degree from the Institute of Automation, Chi-
+nese Academy of Sciences, Beijing, 2016. He is
+currently a Senior Engineer with National Science
+Library, Chinese Academy of Sciences. His research
+interests include natural language processing, knowl-
+edge graphs, and model interpretability.
+Daojian Zeng received the B.S. and M.S. degrees
+from Soochow University, Suzhou, China, in 2009
+and 2011 respectively, and the Ph.D. degree from
+the Institute of Automation, Chinese Academy of
+Sciences, Beijing, China, in 2015. He is currently an
+Associate Professor with Hunan Normal University,
+Changsha, China. His research interests include nat-
+ural language processing and information extraction.
+Kang Liu received the Ph.D. degree in pattern recog-
+nition and intelligent system from the Institute of
+Automation, Chinese Academy of Sciences, Beijing,
+China, in 2010. He is currently a Full Professor with
+the Institute of Automation, Chinese Academy of
+Sciences. His research interests include knowledge
+engineering, large language model, and natural lan-
+guage processing.
+Jun Zhao received the Ph.D. degree from Tsinghua
+University, Beijing, China, in 1998. He is currently a
+Professor with the Institute of Automation, Chinese
+Academy of Sciences, Beijing, China. His research
+interests include natural language processing and
+knowledge engineering.
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

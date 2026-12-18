@@ -1,0 +1,23 @@
+{
+  "file": "scanned-machine (1).pdf",
+  "pages": 1,
+  "Peak RAM (MB)": 3886.4,
+  "Average RAM (MB)": 3886.3,
+  "Average CPU (% machine)": 58.7,
+  "Peak CPU (% of one core)": 105.8,
+  "GPU peak memory (MB)": 5601.2,
+  "Model loading time (s)": 64.36,
+  "Total conversion time (s)": 16.959,
+  "Average time per page (s)": 16.959,
+  "Min / Max page time (s)": "16.959 / 16.959",
+  "Per-page times (s)": [
+    16.959
+  ],
+  "Extracted words": 713,
+  "Markdown table count": 0,
+  "Extracted images": 1,
+  "Output size (MB)": 0.011,
+  "force_ocr": false,
+  "use_llm": false,
+  "gpu": true
+}

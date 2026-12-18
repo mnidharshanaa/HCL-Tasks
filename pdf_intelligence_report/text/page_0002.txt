@@ -1,0 +1,71 @@
+2022
+IEEE TRANSACTIONS ON AUDIO, SPEECH AND LANGUAGE PROCESSING, VOL. 34, 2026
+Fig. 1.
+(a) The woozle effect in three-agent debates using Llama3.1-8B on the Natural Question dataset. The width of the ﬂow reﬂects the proportion of the
+respective information propagated. Please refer to Appendix B-2 for more details. (b) Variations in communication topologies and their effects on hallucination
+propagation. (c) Overall DIGRA Framework.
+This phenomenon naturally raises a question: How to effec-
+tively mitigate hallucination propagation within MAD? We no-
+ticethatmostexistingMADframeworksrelyonastaticandfully
+connected topology, where agents communicate with all other
+agents in each round (Fig. 1(b)). This creates a persistent risk
+of agents being misled by peers with hallucinated information
+and subsequently propagating this misinformation to others.
+To overcome this issue, it is essential to establish a dynamic
+communication topology that enables agents to selectively in-
+teract with reliable partners, thereby minimizing the inﬂuence of
+hallucinations.Drawinginspirationfromevaluatingtheextentof
+hallucinations by entropy, we adopt the Information Gain Ratio
+(IGR) [42], [43] as a principled criterion for guiding commu-
+nication topology formation. The IGR is positively correlated
+with the informational utility provided by other agents to the
+current agent, and negatively correlated with their hallucination
+levels, making it a suitable and practical choice for this purpose.
+Accordingly, we propose DIGRA, a novel multi-agent debate
+framework that employs a Dynamic communication topology
+driven by the Information Gain RAtio. Speciﬁcally, as shown
+in Fig. 1(c), for each agent, DIGRA ﬁrst calculates the IGR
+of generating its response conditioned on the set of responses
+from other agents, then selects the agents with the highest
+IGR values for communication. Moreover, DIGRA adaptively
+determines the communication topology in each round. Thus,
+DIGRAenablesefﬁcientdebatesbydynamicallyselectingcoun-
+terparts that are most beneﬁcial for reﬁning the responses of
+the current agent, while simultaneously mitigating the woozle
+effect.
+We demonstrate the consistent superiority of DIGRA across
+various benchmarks. The results further validate the effective-
+ness of DIGRA in preventing hallucination propagation, while
+simultaneously highlighting its strong scalability.
+Our contributions can be summarized as follows:
+r Problem Identiﬁcation: We for the ﬁrst time empirically
+identify that the Woozle Effect is a major contributing
+factor to the instability of MAD, wherein hallucinations
+propagate among agents through discussion.
+r Practical Solution: To mitigate hallucination propagation,
+we propose DIGRA, a novel MAD framework that em-
+ploys a dynamic communication topology guided by the
+Information Gain Ratio.
+r Experimental Validation: We validate DIGRA on various
+datasets, showing its capability to curb hallucination prop-
+agation, resulting in superior collective intelligence.
+II. RELATED WORK
+A. Multi-Agent Debate
+Recently, MAD [6] has emerged as a prominent paradigm for
+facilitating multi-agent collaboration. In MAD, each agent gen-
+erates a response, which is incorporated into the prompts of oth-
+ers in the next round via a predeﬁned communication topology.
+Due to the high cost of fully connected communication topology,
+Li et al. [39] proposed the sparse topology and achieved im-
+proved performance. Liang [10] further designed a judge to arbi-
+trate the ﬁnal answer, but such judges may be biased [7], favoring
+responses aligned with their initial preferences. Additionally,
+we focus on dynamic communication topology, which differs
+from general dynamic topology or topology router methods [11],
+[13]. Therefore, we do not discuss these approaches. Most
+studies currently suggest that MAD generates reliable responses
+through divergent thinking and critical synthesis [14], [15].
+However, recent studies [7], [8] suggest that these advantages
+are inconsistent, as MAD occasionally performs comparably to
+or even worse than single-agent baselines. Inspired by sparse
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

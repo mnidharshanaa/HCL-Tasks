@@ -1,0 +1,24 @@
+{
+  "file": "Form (1).pdf",
+  "pages": 2,
+  "Peak RAM (MB)": 3870.1,
+  "Average RAM (MB)": 3825.4,
+  "Average CPU (% machine)": 60.2,
+  "Peak CPU (% of one core)": 123.7,
+  "GPU peak memory (MB)": 5569.4,
+  "Model loading time (s)": 64.36,
+  "Total conversion time (s)": 47.589,
+  "Average time per page (s)": 23.795,
+  "Min / Max page time (s)": "3.508 / 44.081",
+  "Per-page times (s)": [
+    44.081,
+    3.508
+  ],
+  "Extracted words": 3194,
+  "Markdown table count": 3,
+  "Extracted images": 0,
+  "Output size (MB)": 0.091,
+  "force_ocr": false,
+  "use_llm": false,
+  "gpu": true
+}

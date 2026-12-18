@@ -1,0 +1,128 @@
+2026
+IEEE TRANSACTIONS ON AUDIO, SPEECH AND LANGUAGE PROCESSING, VOL. 34, 2026
+IV. MITIGATING HALLUCINATION PROPAGATION IN
+MULTI-AGENT DEBATE
+Most existing MAD rely on static and fully connected com-
+munication topologies, which pose the risk of hallucination
+propagation (Fig. 1(b)). Therefore, we dynamically select the
+most beneﬁcial counterparts for agents, enabling accurate infor-
+mation to reach hallucinated agents while limiting the spread of
+hallucinations to correct agents. Inspired by prior work using
+entropy to quantify hallucinations, where higher entropy of
+responses typically indicates greater uncertainty of LLM, we
+introduceDIGRA,anovelMADframeworkthatadoptsdynamic
+communication topology based on IGR.
+A. Methodology
+We ﬁrst elaborate the calculations of entropy and IG. Next,
+we introduce IGR in DIGRA, and how DIGRA utilizes this
+ratio to enable dynamic communication.
+1) Mean Token Entropy: Mean token entropy [34] is the
+average entropy across all generated tokens, with the entropy
+of a single token X deﬁned as:
+H(X) = −
+
+x∈V
+p(x) log p(x)
+(6)
+where V denotes the vocabulary of the LLM and p(x) represents
+the probability distribution over the vocabulary during token
+generation.
+2) Information Gain (IG): IG quantiﬁes the reduction in
+uncertaintyafterthevalueoftheconditionalvariableisprovided.
+In DIGRA, we deﬁne it as the entropy reduction of the original
+response after the agent i considers the replies of other agents
+J :
+IGq
+i,t(J ) = H(Rq
+i,t) −H(Rq
+i,t|f(q, Rq
+J ,t))
+(7)
+where H is the mean token entropy of the response, i represents
+the current agent, and J = {j1, j2, . . .} ⊂∪j̸=ij indicates the
+set of agents communicating with agent i. The agents in J are
+arranged in descending order of their entropy. f(·) is a prompt
+template that transforms the responses of the agents in J and the
+question q into a formatted prompt (Appendix C-1). While IG
+can serve as a criterion for selecting communication partners, it
+ignores the entropy of the referenced agents. Agents with high
+entropy, often due to hallucinations, may lead to the propagation
+of hallucinations after being referenced. Therefore, we introduce
+IGR, which extends IG by normalizing it with the average
+entropy of the agents’ responses in J .
+3) Information Gain Ratio: IGR is deﬁned as:
+IGRq
+i,t(J ) =
+α + IGq
+i,t(J )
+1
+|J |
+
+j∈J H(Rq
+j,t)
+(8)
+Asamorecomprehensivecriterion,IGRfacilitatescommunica-
+tion with counterparts that are advantageous to the current agent,
+while mitigating the risk of referencing hallucinated agents. α
+is a hyperparameter used to balance entropy and IG, and we set
+it to 0.2.
+4) The Detailed Process of DIGRA: DIGRA is composed of
+two main steps. Firstly, DIGRA precomputes the IGR for po-
+tential communication sets J of each agent. Secondly, DIGRA
+selects the set of agents J ∗that maximizes the IGR as the
+communication partners for agent i.
+J q
+i,t
+∗= arg max
+J ⊂∪j̸=ij
+IGRq
+i,t(J )
+(9)
+Furthermore, we use the early stopping mechanism [46], where
+the debate is terminated when all agents provide consistent
+responses, or when an agent’s response remains unchanged for
+two consecutive rounds.
+B. Experimental Setups
+1) Models: We evaluate the performance across multiple
+models. Our main experiments are conducted on Llama-3.1-
+8B [26] and Mistral-7B [27]. To validate the adaptability of
+DIGRA across different model scales, we additionally test on
+Qwen-2.5-32B, Mistral-8× 7B, and Qwen-2.5-72B. To further
+assess its scalability to closed-source models, we use GPT-4o-
+mini and GPT-3.5-turbo for test.
+2) Dataset and Evaluation Metric: We employ various
+benchmarks to evaluate the DIGRA’s capabilities, including
+MMLU [35], GSM8K [36], Natural Questions [28], BoolQ [29],
+and TruthfulQA [30]. We use the majority voting as the ﬁnal
+result of the debate, and calculate accuracy accordingly.
+3) Baselines: We compare against the following baselines:
+(i) Chain-of-Thought [37] (CoT): CoT prompting enhances the
+reasoning capabilities of LLMs through explicit intermediate
+reasoning steps. This can be viewed as a single-agent method.
+(ii) COT-SC [38] : CoT-SC samples various reasoning paths
+and selects the most consistent answer, thereby aggregating
+results from multiple independent reasoning chains. We sample
+ﬁve times in the main test. (iii) Standard MAD [6]: Standard
+MAD employs a fully connected topology for communication
+which confronts the challenge of hallucination propagation. (iv)
+Sparse and random MAD [39]: Sparse MAD reduces costs by
+sparsifying the communication topology. We denote the degree
+of sparsity by D =
+d
+Na−1, where d represents the number of
+communicating agents. MAD(random) introduces randomness
+by randomly choosing both the number and identity of commu-
+nication partners. (v) Dynamic communication topology driven
+by the IG (DIG): DIG implements a dynamic topology by
+maximizing IG, which involves selecting the reference agents
+that are most beneﬁcial to the current agent.
+4) Implementation Details: We follow the experimental
+setup proposed by Du et al. [6], employing three agents in three
+debate rounds. To mitigate the impact of sampling randomness
+when t = 1, all debate variants are initialized with the same
+ﬁrst-round responses generated by standard MAD. The detailed
+settings are provided in Appendix B-1.
+C. Main Results
+Table II presents the performance comparison between DI-
+GRA and baseline methods. From the results we observe:
+Authorized licensed use limited to: Mepco Schlenk Engineering College. Downloaded on June 29,2026 at 06:43:16 UTC from IEEE Xplore.  Restrictions apply. 

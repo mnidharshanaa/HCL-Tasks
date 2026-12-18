@@ -1,0 +1,42 @@
+PDF INTELLIGENCE ANALYZER — EXECUTIVE SUMMARY
+====================================================
+File: Beware_of_the_Woozle_Effect_Exploring_and_Mitigating_Hallucination_Propagation_in_Multi-Agent_Debate.pdf
+Size: 7.176 MB
+SHA-256: 8012265534cdaf301ec2b75dad65439377e6559f48713a32947b127c428aa78c
+
+Total Pages: 12
+Total Words: 8230
+Total Characters: 57218
+Average Words Per Page: 685.83
+Median Words Per Page: 754.5
+Total Text Blocks: 322
+Total Probable Headings: 38
+Total Paragraph Like Blocks: 284
+Unique Font Names: 16
+Font Names: ['CMEX10', 'CMMI10', 'CMMI5', 'CMMI7', 'CMR10', 'CMR5', 'CMR7', 'CMSY10', 'Helvetica', 'LCIRCLE10', 'MT2HRBT', 'Times-Bold', 'Times-BoldItalic', 'Times-Italic', 'Times-Roman', 'ZapfDingbats']
+Unique Embedded Image Objects: 14
+Image Occurrences Across Pages: 14
+Total Detected Tables: 2
+Total Table Rows: 2
+Total Table Columns Across Tables: 4
+Total Vector Drawings: 3127
+Horizontal Line Candidates: 33605
+Vertical Line Candidates: 36143
+Rectangle Candidates: 76
+Total Hyperlinks: 124
+Total Annotations: 0
+Total Form Fields: 0
+Total Bookmarks: 0
+Total Embedded Attachments: 0
+Page Type Distribution: {'text-heavy': 11, 'image-heavy': 1}
+Warning Count: 0
+
+Methodology: Rule-based PDF structural extraction.
+OCR: Not used. Machine learning: Not used.
+
+Limitations:
+- Image labels describe PDF objects, not image meaning.
+- Table detection is heuristic and may miss borderless or irregular tables.
+- Scanned-page detection is an indicator, not OCR.
+- Heading, column, and page-type classifications are rule-based estimates.
+- Vector drawings are not automatically identified as charts or diagrams.
